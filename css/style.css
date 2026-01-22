@@ -1,0 +1,283 @@
+/* css/style.css (LIGHT MODE) */
+* { box-sizing: border-box; }
+
+:root{
+  --bg: #f6f8fc;
+  --surface: #ffffff;
+  --surface2: #f1f5ff;
+  --border: rgba(15, 23, 42, 0.12);
+
+  --text: #0f172a;
+  --muted: rgba(15, 23, 42, 0.70);
+
+  --brand: #2563eb;   /* blue */
+  --brand2: #06b6d4;  /* cyan */
+
+  --good: #16a34a;
+  --warn: #d97706;
+  --info: #2563eb;
+  --purple: #7c3aed;
+}
+
+body{
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background:
+    radial-gradient(900px 450px at 15% 10%, rgba(37,99,235,.10), transparent 55%),
+    radial-gradient(900px 450px at 85% 20%, rgba(6,182,212,.10), transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+.container{
+  width: min(1300px, 96%);
+  margin: 0 auto;
+}
+
+
+/* Header */
+.site-header{
+  background: linear-gradient(90deg, rgba(37,99,235,.10), rgba(6,182,212,.08)), var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 22px 0;
+}
+
+.header-flex{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+h1{
+  margin: 0;
+  font-size: 28px;
+  letter-spacing: .2px;
+}
+
+h2{
+  margin: 18px 0 8px;
+  font-size: 20px;
+}
+
+.muted{
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.chip{
+  padding: 10px 12px;
+  border-radius: 999px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  font-size: 13px;
+  color: var(--text);
+}
+
+/* Main */
+main{
+  padding: 16px 0 28px;
+}
+
+.section-head{
+  margin-top: 6px;
+}
+
+/* Grid cards */
+.grid{
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin: 12px 0 18px;
+}
+
+
+.card{
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgba(15, 23, 42, 0.12);
+}
+
+/* Image top */
+.card-img{
+  height: 130px;
+  background: #eaf2ff;
+  border-bottom: 1px solid var(--border);
+}
+
+.card-img a{
+  display: block;
+  height: 100%;
+}
+
+.card-img img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Body */
+.card-body{
+  padding: 14px;
+}
+
+.card-top{
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.card-top h3{
+  margin: 0;
+  font-size: 16px;
+}
+
+.airline{
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.route{
+  margin: 10px 0 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(37,99,235,.06);
+  border: 1px solid rgba(37,99,235,.14);
+  font-size: 14px;
+}
+
+.arrow{
+  opacity: .7;
+  padding: 0 6px;
+}
+
+.info{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  background: #fafbff;
+  border: 1px solid var(--border);
+}
+
+.label{
+  margin: 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.value{
+  margin: 4px 0 0;
+  font-size: 13px;
+}
+
+.tz{
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: rgba(6,182,212,.95);
+}
+
+.bottom{
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.label-inline{
+  color: rgba(15,23,42,.85);
+  font-weight: 600;
+}
+
+/* Badges */
+.badge{
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: #f8fafc;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.badge.ontime{
+  background: rgba(22,163,74,.10);
+  border-color: rgba(22,163,74,.25);
+  color: #166534;
+}
+
+.badge.boarding{
+  background: rgba(217,119,6,.12);
+  border-color: rgba(217,119,6,.25);
+  color: #92400e;
+}
+
+.badge.departed{
+  background: rgba(37,99,235,.10);
+  border-color: rgba(37,99,235,.25);
+  color: #1d4ed8;
+}
+
+.badge.arrived{
+  background: rgba(124,58,237,.10);
+  border-color: rgba(124,58,237,.25);
+  color: #6d28d9;
+}
+
+/* Other Timezones */
+.other-tz{
+  margin-top: 10px;
+  padding: 14px;
+  border-radius: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: 0 10px 20px rgba(15, 23, 42, 0.06);
+}
+
+.tz-grid{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 10px;
+}
+
+.tz-card{
+  padding: 12px;
+  border-radius: 14px;
+  background: #f8fbff;
+  border: 1px solid var(--border);
+}
+
+.tz-name{ margin: 0; font-weight: 700; }
+.tz-time{ margin: 6px 0 0; color: var(--muted); }
+
+/* Footer */
+.site-footer{
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 16px 0;
+}
+
+.footer-flex{
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  color: var(--muted);
+}
